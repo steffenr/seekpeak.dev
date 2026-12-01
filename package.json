@@ -11,7 +11,7 @@
     "audit:credits": "node scripts/audit-credits.mjs"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "^4.3.3",
+    "@tailwindcss/cli": "^4.3.5",
     "tailwindcss": "^4.3.3",
     "terser": "^5.51.4"
   },
