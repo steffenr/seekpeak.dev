@@ -16,19 +16,12 @@ free balance on real work.
 
 ## Working offers
 
-### Vyceai.com — $50 credits
-
-The referral signup page advertises $50 ($40 without a referral code). wave returned OK in the live check on 2026-11-20. claude-sonnet-4-6 remains unverified; deepseek-v4.1 requires Lite tier or higher and was not live-verified.
-
-- **Claim:** https://vyceai.com/signup?ref=VYCE_XFR2A9
-- **Models:** `wave`, `claude-sonnet-4-6`, `deepseek-v4.1`
-
 ### AgentRouter.org — $50 credits
 
 An AI gateway and routing platform — Claude, Codex, Cursor, Cline, Roo Code and more connect via base URLs and per-tool config.
 
 - **Claim:** https://agentrouter.org/register?aff=ENwt
-- **Models:** `gpt-6.1-sol`, `gpt-5.6-sol`
+- **Models:** `deepseek-v4.1-flash`, `gemini-4-carbon`, `gemini-4-neon`, `gpt-6.2-sol`
 
 ---
 
@@ -36,8 +29,7 @@ An AI gateway and routing platform — Claude, Codex, Cursor, Cline, Roo Code an
 
 | Provider | Credit | Models |
 | --- | --- | --- |
-| [Vyceai.com](https://vyceai.com/signup?ref=VYCE_XFR2A9) | $50 | wave, claude-sonnet-4-6, deepseek-v4.1 |
-| [AgentRouter.org](https://agentrouter.org/register?aff=ENwt) | $50 | gpt-6.1-sol, gpt-5.6-sol |
+| [AgentRouter.org](https://agentrouter.org/register?aff=ENwt) | $50 | deepseek-v4.1-flash, gemini-4-carbon, gemini-4-neon, gpt-6.2-sol |
 
 ---
 
