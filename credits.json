@@ -1,20 +1,5 @@
 {
-  "offers": [
-    {
-      "provider": "Vyceai.com",
-      "credits": "$50 Credits",
-      "creditsShort": "$50",
-      "url": "https://vyceai.com/signup?ref=VYCE_XFR2A9",
-      "featured": true,
-      "stars": 5,
-      "blurb": "The referral signup page advertises $50 ($40 without a referral code). wave returned OK in the live check on 2026-11-20. claude-sonnet-4-6 remains unverified; deepseek-v4.1 requires Lite tier or higher and was not live-verified.",
-      "note": "With this referral code: $50 signup balance ($40 without a code). Checked 2026-11-20: wave returned OK; Claude Sonnet verification was inconclusive. DeepSeek V4.1 requires Lite tier or higher and was not live-verified.",
-      "models": [
-        "wave",
-        "claude-sonnet-4-6",
-        "deepseek-v4.1"
-      ]
-    },
+  "offers": [    
     {
       "provider": "AgentRouter.org",
       "credits": "$50 Credits",
@@ -25,8 +10,10 @@
       "blurb": "An AI gateway and routing platform — Claude, Codex, Cursor, Cline, Roo Code and more connect via base URLs and per-tool config.",
       "note": "Setup docs: <a href=\"https://agentrouter.org/docs/index.html\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"bg-mk-green px-1 text-mk-ink\">agentrouter.org/docs</a>.",
       "models": [
-        "gpt-6.1-sol",
-        "gpt-5.6-sol"
+        "deepseek-v4.1-flash",
+        "gemini-4-carbon",
+        "gemini-4-neon",
+        "gpt-6.2-sol"
       ]
     }
   ]
