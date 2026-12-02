@@ -31,6 +31,12 @@ on:
 permissions:
   contents: write
 
+# One release at a time: a second dispatch would start from the SHA it was queued
+# with and race the first one's push.
+concurrency:
+  group: prepare-release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   prepare:
     name: Bump version and tag
@@ -115,14 +121,52 @@ jobs:
           TAG: ${{ steps.version.outputs.tag }}
           BRANCH: ${{ github.ref_name }}
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          # The validate gate (yarn build) above regenerated free-credits.gist.md from
-          # credits.json; stage it so the release commit ships fresh offers.
-          git add package.json free-credits.gist.md
-          git commit -m "chore(release): ${NEXT}"
-          git tag -a "$TAG" -m "Release ${NEXT}"
           REMOTE="https://x-access-token:${GIT_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git push "$REMOTE" "HEAD:refs/heads/${BRANCH}"
-          git push "$REMOTE" "$TAG"
-          echo "Pushed ${BRANCH} and tag ${TAG}; deploy.yml will build and ship to Netcup."
+          TRACKING="refs/remotes/origin/${BRANCH}"
+
+          # The validate gate (yarn build) above regenerated free-credits.gist.md from
+          # credits.json; stage it so the release commit ships fresh offers. A re-run
+          # from a stale SHA may already carry this exact tree: commit nothing then.
+          git add package.json free-credits.gist.md
+          if git diff --cached --quiet; then
+            echo "Nothing to commit: ${BRANCH} already carries version ${NEXT}."
+          else
+            git commit -m "chore(release): ${NEXT}"
+          fi
+
+          for attempt in 1 2 3; do
+            # A dispatch can start from a stale SHA ("Re-run" replays the original
+            # one) and other pushes can land while this job runs; always rebase the
+            # release commit onto the real tip instead of pushing a stale HEAD.
+            git fetch --force --tags origin "+refs/heads/${BRANCH}:${TRACKING}"
+            TIP=$(git rev-parse "${TRACKING}")
+
+            if git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
+              echo "::error::Tag ${TAG} already exists on the remote; ${NEXT} is already released."
+              exit 1
+            fi
+
+            if git diff --quiet "$TIP" HEAD; then
+              echo "Release content is already on ${BRANCH}; tagging ${TIP}."
+              git reset --hard "$TIP"
+            elif ! git merge-base --is-ancestor "$TIP" HEAD; then
+              git rebase "$TIP"
+            fi
+
+            git tag -a "$TAG" -m "Release ${NEXT}"
+            # Branch and tag must land in ONE push: pushing the tag separately races
+            # GitHub's replication and is rejected with
+            # "remote rejected ... (missing necessary objects)".
+            if git push --atomic "$REMOTE" "HEAD:refs/heads/${BRANCH}" "refs/tags/${TAG}"; then
+              echo "Pushed ${BRANCH} and tag ${TAG}; deploy.yml will build and ship to Netcup."
+              exit 0
+            fi
+            git tag -d "$TAG" >/dev/null
+            echo "::warning::Push rejected (attempt ${attempt}/3); refetching and retrying."
+            sleep $((attempt * 5))
+          done
+          echo "::error::Could not push ${BRANCH} and ${TAG} after 3 attempts."
+          exit 1
