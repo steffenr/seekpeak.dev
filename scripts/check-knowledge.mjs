@@ -15,8 +15,17 @@ const pages = existsSync(dir)
 const links = new Map([entry, ...pages].map(file => [file, []]));
 const errors = [];
 
+function stripComments(text) {
+  // Repeat until stable: a single pass can leave a new `<!--` behind (e.g. `<!<!-- -->-->`).
+  for (let before = null; before !== text; ) {
+    before = text;
+    text = text.replace(/<!--.*?-->/gs, '');
+  }
+  return text;
+}
+
 function markdown(file) {
-  return readFileSync(file, 'utf8').replace(/^ *(```|~~~).*?^ *\1[ \t]*\r?$/gms, '').replace(/<!--.*?-->/gs, '');
+  return stripComments(readFileSync(file, 'utf8').replace(/^ *(```|~~~).*?^ *\1[ \t]*\r?$/gms, ''));
 }
 
 // shortcut: GitHub-style ATX headings and inline links, extend if knowledge pages adopt other Markdown forms.
