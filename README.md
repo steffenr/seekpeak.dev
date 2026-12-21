@@ -243,7 +243,7 @@ build into the head (canonical, og:*, JSON-LD) — never hardcode the domain in
 | `scripts/audit-credits.mjs` | Read-only provider/model audit CLI (offline validation; opt-in catalog/live checks, sanitized reports) |
 | `tests/audit-credits.test.mjs` | Offline audit tests — validation plus fully mocked network/credential/protocol regressions, run through `verify.cjs` |
 | `DESIGN.md` | Domain model, architecture, build pipeline, theme system, verification strategy |
-| `docs/` | ADRs, glossary, and superpowers spec/plan notes |
+| `docs/` | ADRs, glossary, agent knowledge pages, and superpowers spec/plan notes |
 
 ## Not affiliated
 
