@@ -429,7 +429,7 @@ if (!html.includes("<noscript>")) {
   console.log("FAIL noscript missing");
   process.exit(1);
 }
-if (html.includes("__SITE_URL__") || html.includes("__OG_IMAGE_URL__")) {
+if (html.includes("__SITE_URL__") || html.includes("__OG_IMAGE_URL__") || html.includes("__VERSION__")) {
   console.log("FAIL leftover build token in html");
   process.exit(1);
 }
@@ -587,7 +587,7 @@ if (!fc.includes('"@type": "FAQPage"') || !fc.includes('"@type": "WebPage"')) {
   console.log("FAIL free-credits JSON-LD missing");
   process.exit(1);
 }
-if (fc.includes("__SITE_URL__") || fc.includes("__OG_IMAGE_URL__") || /\/\*__(CSS|SUB_APP)__\*\//.test(fc)) {
+if (fc.includes("__SITE_URL__") || fc.includes("__OG_IMAGE_URL__") || fc.includes("__VERSION__") || /\/\*__(CSS|SUB_APP)__\*\//.test(fc)) {
   console.log("FAIL leftover build token in free-credits page");
   process.exit(1);
 }
@@ -624,6 +624,17 @@ for (const [name, src] of [["index", html], ["free-credits", fc]]) {
   }
 }
 console.log("every page footer links the GitHub repo ✓");
+
+// The footer shows which release tag this build is from. package.json is bumped
+// by prepare-release in the same commit that is tagged, so it names the tag.
+const releaseVersion = JSON.parse(fs.readFileSync("package.json", "utf8")).version;
+for (const [name, src] of [["index", html], ["free-credits", fc]]) {
+  if (!src.includes("releases/tag/v" + releaseVersion)) {
+    console.log("FAIL", name, "footer missing the release tag v" + releaseVersion);
+    process.exit(1);
+  }
+}
+console.log("every page footer shows the release tag v" + releaseVersion + " ✓");
 
 // Offline tests (provider audit validation + mocked regressions, knowledge-link
 // checker) and the knowledge check itself run through the same gate; full output

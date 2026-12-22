@@ -6,6 +6,7 @@ import { minify } from "terser";
 import { offerCardsHtml, faqProvidersText, gistMarkdown } from "./credits.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const tmpCss = join(root, "dist", ".tmp.css");
 const dist = join(root, "dist");
 const ogSource = join(root, "assets", "og-image.png");
@@ -51,8 +52,9 @@ async function build() {
   if (!siteName) throw new Error("config.json missing site.name");
   html = html.split("__SITE_URL__").join(siteUrl);
   html = html.split("__OG_IMAGE_URL__").join(siteUrl + "/og-image.png");
+  html = html.split("__VERSION__").join(version);
 
-  const leftover = html.match(/\/\*__(CSS|CONFIG|APP)__\*\//) || (html.includes("__SITE_URL__") || html.includes("__OG_IMAGE_URL__") ? html : null);
+  const leftover = html.match(/\/\*__(CSS|CONFIG|APP)__\*\//) || (html.includes("__SITE_URL__") || html.includes("__OG_IMAGE_URL__") || html.includes("__VERSION__") ? html : null);
   if (leftover) {
     throw new Error(`placeholder not replaced: ${leftover}`);
   }
@@ -67,7 +69,8 @@ async function build() {
     page = page.replace("__FAQ_PROVIDERS__", () => faqProvidersText(offers));
     page = page.split("__SITE_URL__").join(siteUrl);
     page = page.split("__OG_IMAGE_URL__").join(siteUrl + "/og-image.png");
-    if (page.match(/\/\*__(CSS|SUB_APP)__\*\//) || page.includes("__SITE_URL__") || page.includes("__OG_IMAGE_URL__") || page.includes("__OFFER_CARDS__") || page.includes("__FAQ_PROVIDERS__")) {
+    page = page.split("__VERSION__").join(version);
+    if (page.match(/\/\*__(CSS|SUB_APP)__\*\//) || page.includes("__SITE_URL__") || page.includes("__OG_IMAGE_URL__") || page.includes("__VERSION__") || page.includes("__OFFER_CARDS__") || page.includes("__FAQ_PROVIDERS__")) {
       throw new Error(`${slug} placeholder not replaced`);
     }
     mkdirSync(join(dist, slug), { recursive: true });

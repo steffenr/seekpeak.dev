@@ -23,7 +23,7 @@ The suite covers verdict logic, timezone math, countdown and price-mode helpers,
 ### What the static checks pin
 
 - Head: canonical, og:url/og:image, twitter:card, JSON-LD (`WebSite`/`FAQPage`/`speakable`), `<noscript>` and `theme-color`; extra dist files (`og-image.png` PNG signature, `robots.txt`, `site.webmanifest`, no `sitemap.xml`). Each sub-page has its own head block check, and the minify check asserts the inlined `app.js` is smaller than [src/app.js](../../src/app.js).
-- Cross-page wiring: the homepage footer links `/free-credits/` (the offers hub), there is no prominent `#creditCta` block on the homepage, no page links `/agentrouter/`, and every footer carries the icon-only GitHub repo link. All of it is enforced, so removing or reviving a page means updating the assertions deliberately.
+- Cross-page wiring: the homepage footer links `/free-credits/` (the offers hub), there is no prominent `#creditCta` block on the homepage, no page links `/agentrouter/`, and every footer carries the icon-only GitHub repo link and the release tag (`v<package.json version>`, linked to the GitHub release). All of it is enforced, so removing or reviving a page means updating the assertions deliberately.
 
 ### Adding a sub-page
 
