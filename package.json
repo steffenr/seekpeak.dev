@@ -18,6 +18,6 @@
   "resolutions": {
     "undici": "8.12.3",
     "source-map-js": "1.2.2",
-    "tar": "^8.1.4"
+    "tar": "^8.1.6"
   }
 }
